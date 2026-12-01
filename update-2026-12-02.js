@@ -28,6 +28,13 @@
       ${body}
     </div>`;
   }
+  function dialogueCard(key, dateLabel, number, title, description, body) {
+    return `<div class="card" data-tjm-lesson="${esc(key)}">
+      <div class="lesson-head"><h3>${esc(number)} ${esc(title)}</h3><span class="lesson-date">${esc(dateLabel)}</span></div>
+      ${description ? `<p>${esc(description)}</p>` : ''}
+      ${body}
+    </div>`;
+  }
   function normalizeHeading(s) {
     return String(s || '').replace(/\s+/g, ' ').replace(/[：:]/g, '').trim();
   }
@@ -131,7 +138,9 @@
     lessonGroupHTML('12.02 대화1', '对话1：去哪里、怎么去'),
     lessonGroupHTML('12.02 대화2', '对话2：命令、共动与否定'),
   ].join('');
-  const dialogueBlock = lessonBlock('2026.12.02-dialogues', '对话1—2',
+  const dialogueBlock = dialogueCard('2026.12.02-dialogues',
+    '文件名日期 2026.12.02 | 对话1—2',
+    '4.10',
     '移动方向、手段与命令／共动（2026.12.02 对话1—2）',
     '对话2 与 11.25 上课 PPT 末尾的선생님／민수对话相同，这里按 12.02 课件完整收录一次。',
     dialogueBody);

@@ -28,6 +28,13 @@
       ${body}
     </div>`;
   }
+  function dialogueCard(key, dateLabel, number, title, description, body) {
+    return `<div class="card" data-tjm-lesson="${esc(key)}">
+      <div class="lesson-head"><h3>${esc(number)} ${esc(title)}</h3><span class="lesson-date">${esc(dateLabel)}</span></div>
+      ${description ? `<p>${esc(description)}</p>` : ''}
+      ${body}
+    </div>`;
+  }
   function normalizeHeading(s) {
     return String(s || '').replace(/\s+/g, ' ').replace(/[：:]/g, '').trim();
   }
@@ -125,7 +132,9 @@
     lessonGroupHTML('11.25 대화2', '对话2：距离、时间与存在'),
     lessonGroupHTML('11.25 대화3', '对话3：不去餐厅、在公园散步'),
   ].join('');
-  const dialogueBlock = lessonBlock('2026.11.25-dialogues', '对话1—3',
+  const dialogueBlock = dialogueCard('2026.11.25-dialogues',
+    '文件名日期 2026.11.25 | 对话1—3',
+    '4.9',
     '场所、移动与否定（2026.11.25 对话1—3）',
     '对话3第2、4行在原 PDF 中被截断，完整内容按上课 PPT 第44页补全。',
     dialogueBody);
