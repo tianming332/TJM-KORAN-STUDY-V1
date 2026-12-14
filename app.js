@@ -510,7 +510,7 @@ function showView(view) {
   $('#crumbView').textContent = view === 'search' ? '搜索结果' : $(`.sidebar .nav[data-view="${view}"]`).firstChild.nextSibling.textContent;
   ({ flash: renderFlash, sentences: renderSentences, words: renderWords,
      wrong: () => renderBook('wrong'), vocab: () => renderBook('vocab'),
-     knowledge: renderKnowledge, reference: renderReference, notes: renderNotes, backup: renderBackup, search: () => renderSearch(lastQuery) })[view]();
+     knowledge: renderKnowledge, reference: renderReference, notes: () => renderNotes(), backup: renderBackup, search: () => renderSearch(lastQuery) })[view]();
   window.scrollTo(0, 0);
 }
 function doSearch(q) {
